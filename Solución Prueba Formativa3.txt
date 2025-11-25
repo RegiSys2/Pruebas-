@@ -1,0 +1,88 @@
+# ---------------------------------------
+#   DICCIONARIO DE DATOS
+# ---------------------------------------
+
+turistas = {
+    "001": ["John Doe", "Estados Unidos", "12-01-2024"],
+    "002": ["Emily Smith", "Estados Unidos", "23-03-2024"],
+    "012": ["Julian Martinez", "Argentina", "19-09-2023"],
+    "014": ["Agustin Morales", "Argentina", "28-03-2024"],
+    "005": ["Carlos Garcia", "Mexico", "10-05-2024"],
+    "006": ["Maria Lopez", "Mexico", "08-12-2023"],
+    "007": ["Joao Silva", "Brasil", "20-06-2024"],
+    "003": ["Michael Brown", "Estados Unidos", "05-07-2023"],
+    "004": ["Jessica Davis", "Estados Unidos", "15-11-2024"],
+    "008": ["Ana Santos", "Brasil", "03-10-2023"],
+    "010": ["Martin Fernandez", "Argentina", "13-02-2023"],
+    "011": ["Sofia Gomez", "Argentina", "07-04-2024"]
+}
+
+def turistas_por_pais(pais, turistas):
+    pais = pais.lower()
+    lista = []
+
+    ...
+
+    if lista:
+        print(lista)
+    else:
+        print("No hay turistas de ese pais.")
+
+def turistas_por_mes(mes, turistas):
+    total = len(turistas)
+    contador = 0
+
+    ...
+
+    porcentaje = round((contador / total) * 100, 1)
+    return porcentaje
+
+def eliminar_turista(turistas):
+    ...
+
+def menu_generico(titulo,opciones):
+
+  print(f"\n ---- {titulo} ----")
+
+  for key,value in opciones.items():
+    if key!='0':
+      print(f"{key}) {value['texto']}")
+  print("0) Salir")
+
+  while True:
+    op=input("Seleccione una opcion: ")
+    match op:
+      case '0':
+        print("Usted a salido del SISTEMA")
+        return
+      case '1':
+        pais = input("\nIngrese pais a buscar: ")
+        turistas_por_pais(pais, turistas)
+
+      case '2':
+        while True:
+            try:
+                mes = int(input("\nIngrese mes a buscar: "))
+                if 1 <= mes <= 12:
+                    break
+                else:
+                    print("Debe ingresar un valor entre 1 y 12. Inténtelo nuevamente.")
+            except:
+                print("Debe ingresar un número válido.")
+
+        porcentaje = turistas_por_mes(mes, turistas)
+        print(f"El número de turistas equivale al {porcentaje} % del total.")
+      
+      case '3':
+        ...
+      case _:
+        print("Opcion no valida")
+
+opciones={
+    '1':{"texto":"Turistas por pais"},
+    '2':{"texto":"Turista por mes"},
+    '3':{"texto":"Eliminar turista"}
+    
+}
+
+menu_generico("Menu Principal",opciones)
